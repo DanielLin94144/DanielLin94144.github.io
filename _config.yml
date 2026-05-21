@@ -10,7 +10,7 @@ locale                   : "tw-TW"
 title                    : "Guan-Ting's Website"
 title_separator          : "-"
 name                     : &name "Guan-Ting (Daniel) Lin"
-description              : &description "Ph.D. from National Taiwan University"
+description              : &description "Research Scientist @ ByteDance Seed Speech"
 url                      : https://daniellin94144.github.io # the base hostname & protocol for your site e.g. "https://mmistakes.github.io"
 baseurl                  : "" # the subpath of your site, e.g. "/blog"
 repository               : "DanielLin94144/DanielLin94144.github.io"
@@ -82,8 +82,8 @@ analytics:
 author:
   name             : "Guan-Ting (Daniel) Lin"
   avatar           : "profile.jpg"
-  bio              : "Ph.D. from National Taiwan University"
-  location         : "Taipei, Taiwan"
+  bio              : "Research Scientist @ ByteDance Seed Speech"
+  location         : "Bay Area, USA"
   employer         :
   pubmed           : 
   googlescholar    : "https://scholar.google.com.tw/citations?user=gojQWGIAAAAJ&hl=en"
