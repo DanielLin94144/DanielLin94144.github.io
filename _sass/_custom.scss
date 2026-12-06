@@ -1,0 +1,911 @@
+/* ==========================================================================
+   CUSTOM THEME — design tokens + homepage components
+   Loaded last in main.scss so it overrides the base template.
+   ========================================================================== */
+
+:root {
+  /* color */
+  --c-ink: #14161f;
+  --c-text: #2b2f3a;
+  --c-muted: #6b7180;
+  --c-faint: #9aa0ad;
+  --c-line: #e7e9ef;
+  --c-surface: #ffffff;
+  --c-surface-2: #f7f8fb;
+  --c-accent: #4a5cf0;
+  --c-accent-2: #22b8cf;
+  --c-accent-soft: rgba(74, 92, 240, 0.08);
+  --c-link: #3d4250;
+  --c-link-line: #cfd3dd;
+  --g-accent: linear-gradient(135deg, var(--c-accent) 0%, var(--c-accent-2) 100%);
+
+  /* type */
+  --f-sans: "Figtree", -apple-system, "SF Pro Text", "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --f-mono: "JetBrains Mono", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+
+  /* shape + motion */
+  --r-sm: 6px;
+  --r-md: 12px;
+  --r-lg: 18px;
+  --r-pill: 999px;
+  --shadow-sm: 0 1px 2px rgba(20, 22, 31, 0.04), 0 1px 1px rgba(20, 22, 31, 0.03);
+  --shadow-md: 0 8px 24px -8px rgba(20, 22, 31, 0.12), 0 2px 6px rgba(20, 22, 31, 0.04);
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* ---------- Global typography ---------- */
+html {
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+body {
+  font-family: var(--f-sans);
+  font-weight: 400;
+  color: var(--c-text);
+  letter-spacing: 0.005em;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--f-sans);
+  font-weight: 600;
+  color: var(--c-ink);
+  letter-spacing: -0.012em;
+}
+
+strong, b { font-weight: 600; }
+
+/* Ordinary links: quiet — same tone as text, thin light underline.
+   They only need to signal "clickable"; emphasis goes to .org / .project-badge. */
+a,
+.page__content a {
+  color: var(--c-link);
+  text-decoration: none;
+  border-bottom: 1px solid var(--c-link-line);
+  transition: color 0.2s var(--ease), border-color 0.2s var(--ease), background-color 0.2s var(--ease);
+
+  &:visited { color: var(--c-link); }
+
+  &:hover,
+  &:focus-visible {
+    color: var(--c-accent);
+    border-bottom-color: currentColor;
+  }
+}
+
+/* Organisation names: brand colour, no underline until hover */
+.page__content a.org,
+a.org {
+  font-weight: 500;
+  border-bottom-color: transparent;
+
+  &:hover, &:focus-visible { border-bottom-color: currentColor; }
+}
+
+.org--hark   { --brand: #111318; }
+.org--seed   { --brand: #6e83ad; }
+.org--meta   { --brand: #0866ff; }
+.org--google { --brand: #5b6fd8; }
+.org--amazon { --brand: #d76a00; }
+.org--alexa  { --brand: #0e7490; }
+.org--ntu    { --brand: #14161f; }
+
+a.org,
+a.org:visited,
+.page__content a.org,
+.page__content a.org:visited {
+  color: var(--brand, var(--c-ink));
+}
+
+
+a.org--google,
+.page__content a.org--google,
+.page__content a.timeline__org.org--google {
+  background: linear-gradient(90deg, #4285f4 0%, #9b72cb 55%, #d96570 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+/* ---------- Masthead ---------- */
+.masthead {
+  border-bottom: 1px solid var(--c-line);
+  background: rgba(255, 255, 255, 0.85);
+  backdrop-filter: saturate(180%) blur(10px);
+  -webkit-backdrop-filter: saturate(180%) blur(10px);
+}
+
+.greedy-nav {
+  background: transparent;
+
+  a { border: 0; }
+
+  .site-title {
+    font-weight: 600;
+    letter-spacing: -0.01em;
+    color: var(--c-ink);
+  }
+
+  .visible-links a {
+    font-weight: 500;
+    color: var(--c-muted);
+
+    &:hover { color: var(--c-ink); }
+  }
+}
+
+/* ---------- Page headings (homepage sections) ---------- */
+.page__content {
+  h2 {
+    position: relative;
+    margin-top: 2.75em;
+    padding-bottom: 0.5em;
+    font-size: 1.35em;
+
+    &::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      bottom: -1px;
+      width: 2.25em;
+      height: 2px;
+      border-radius: 2px;
+      background: var(--g-accent);
+    }
+  }
+
+  h3 {
+    margin-top: 2em;
+    font-size: 1.05em;
+    color: var(--c-ink);
+  }
+
+  /* venue names in publication lists */
+  li em {
+    color: var(--c-accent);
+    font-style: normal;
+    font-weight: 500;
+  }
+
+  /* own name in author lists: bold ink, no underline */
+  u {
+    text-decoration: none;
+    border-bottom: 0;
+    font-weight: 600;
+    color: var(--c-ink);
+  }
+
+  sup.eq {
+    margin-left: 0.05em;
+    font-size: 0.8em;
+    font-weight: 400;
+    line-height: 0;
+    color: inherit;
+  }
+}
+
+.pub-note {
+  font-size: 0.9em;
+  color: var(--c-muted);
+}
+
+.pub-note__eq {
+  display: inline-block;
+  margin-left: 0.6em;
+  padding: 0.05em 0.6em;
+  font-size: 0.92em;
+  color: var(--c-muted);
+  background: var(--c-surface-2);
+  border: 1px solid var(--c-line);
+  border-radius: var(--r-pill);
+}
+
+.pub-group-desc {
+  margin-top: -0.4em;
+  color: var(--c-muted);
+  font-size: 0.92em;
+}
+
+/* ---------- Homepage width: comfortable reading column ---------- */
+.home {
+  .masthead__inner-wrap,
+  #main {
+    max-width: 980px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .page__content {
+    font-size: 0.98em;
+  }
+}
+
+/* ---------- Profile header (hero: photo + text) ---------- */
+.profile-header {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.2em;
+  margin: 0.75em 0 1.6em;
+  text-align: center;
+
+  @include breakpoint($medium) {
+    flex-direction: row;
+    align-items: center;
+    gap: 2.2em;
+    text-align: left;
+  }
+
+  .profile-name {
+    margin: 0 0 0.15em;
+    font-size: 2.1em;
+    font-weight: 600;
+    letter-spacing: -0.025em;
+    color: var(--c-ink);
+
+    @include breakpoint($medium) { font-size: 2.55em; }
+  }
+
+  .profile-role {
+    margin: 0 0 0.9em;
+    font-size: 1.05em;
+    color: var(--c-muted);
+
+    @include breakpoint($medium) { font-size: 1.1em; }
+  }
+
+  .profile-sep {
+    margin: 0 0.35em;
+    color: var(--c-faint);
+  }
+}
+
+.profile-header__text { flex: 1 1 auto; min-width: 0; }
+
+.profile-header__links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6em 0.9em;
+  margin-top: 1.1em;
+
+  @include breakpoint($medium) { justify-content: flex-start; }
+}
+
+.page__content .profile-photo {
+  flex: none;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin: 0;
+  text-align: center;
+
+  img {
+    display: block;
+    width: 164px;
+    height: 196px;
+    object-fit: cover;
+    object-position: 50% 30%;
+    border-radius: var(--r-lg);
+    box-shadow: 0 0 0 1px var(--c-line), var(--shadow-md);
+
+    @include breakpoint($medium) {
+      width: 156px;
+      height: 188px;
+    }
+  }
+
+  figcaption {
+    margin: 0.6em 0 0;
+    padding: 0;
+    text-align: center;
+    font-size: 0.72em;
+    color: var(--c-faint);
+  }
+}
+
+/* Research interests — same type and surface as the Scholar badge */
+.focus-tags {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.4em;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+
+  @include breakpoint($medium) { justify-content: flex-start; }
+
+  li {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45em;
+    margin: 0;
+    padding: 0.3em 0.85em;
+    font-size: 0.72em;
+    font-weight: 500;
+    color: var(--c-ink);
+    background: linear-gradient(120deg, rgba(74, 92, 240, 0.07), rgba(34, 184, 207, 0.08));
+    border: 1px solid rgba(74, 92, 240, 0.2);
+    border-radius: var(--r-pill);
+  }
+}
+
+.section-kicker {
+  margin: 0 0 0.6em !important;
+  font-size: 0.74em;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--c-faint);
+}
+
+/* ---------- In-page navigation ---------- */
+html { scroll-behavior: smooth; }
+
+#about,
+.page__content h2 { scroll-margin-top: 1.5em; }
+
+.profile-bio .section-kicker { margin-top: 0 !important; }
+
+/* ---------- About text ---------- */
+.profile-bio {
+  line-height: 1.75;
+
+  p { margin-bottom: 1em; }
+}
+
+/* small brand logo inside organisation links */
+.org__logo {
+  display: inline-block;
+  width: 1.05em;
+  height: 1.05em;
+  margin: 0 0.28em 0 0.05em;
+  vertical-align: -0.17em;
+  object-fit: contain;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 0 0 1px var(--c-line);
+}
+
+.email {
+  font-weight: 500;
+  color: var(--c-ink);
+  white-space: nowrap;
+}
+
+.org__logo--mark { padding: 0.14em; box-sizing: border-box; }
+
+.page__content .profile-social {
+  display: flex;
+  align-items: center;
+  gap: 0.4em;
+
+  a {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    height: 2.05em;
+    font-size: 0.95em;
+    color: var(--c-muted);
+    background: var(--c-surface);
+    border: 1px solid var(--c-line);
+    transition: color 0.2s var(--ease), border-color 0.2s var(--ease), transform 0.25s var(--ease), box-shadow 0.25s var(--ease);
+
+    &:visited { color: var(--c-muted); }
+
+    &:hover,
+    &:focus-visible {
+      border-color: currentColor;
+      box-shadow: var(--shadow-sm);
+      transform: translateY(-2px);
+    }
+
+    svg {
+      width: 0.95em;
+      height: 0.95em;
+      fill: currentColor;
+    }
+  }
+
+  a.social {
+    width: 2.05em;
+    border-radius: 50%;
+  }
+
+  /* brand colour on hover */
+  .social--mail:hover     { color: var(--c-accent); }
+  .social--linkedin:hover { color: #0a66c2; }
+  .social--x:hover        { color: #000; }
+  .social--github:hover   { color: #181717; }
+
+}
+
+/* CV pill — sits right after the Scholar badge, same height and type */
+.page__content a.cv-link,
+a.cv-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4em;
+  height: 2.05em;
+  margin-left: -0.45em; /* pair visually with the Scholar badge */
+  padding: 0 0.85em 0 0.75em;
+  font-size: 0.95em;
+  color: var(--c-muted);
+  background: var(--c-surface);
+  border: 1px solid var(--c-line);
+  border-radius: var(--r-pill);
+  transition: color 0.2s var(--ease), border-color 0.2s var(--ease), box-shadow 0.2s var(--ease);
+
+  &:visited { color: var(--c-muted); }
+
+  &:hover, &:focus-visible {
+    color: var(--c-accent);
+    border-color: rgba(74, 92, 240, 0.35);
+    box-shadow: var(--shadow-sm);
+  }
+
+  svg {
+    width: 0.95em;
+    height: 0.95em;
+    fill: currentColor;
+  }
+
+  span {
+    font-size: 0.758em;
+    font-weight: 600;
+    color: var(--c-ink);
+  }
+}
+
+/* ---------- Google Scholar stats (same scale as focus tags) ---------- */
+.page__content a.scholar-stats,
+a.scholar-stats {
+  display: inline-flex;
+  align-items: center;
+  height: 2.05em;
+  font-size: 0.95em;
+  color: var(--c-muted);
+  background: var(--c-surface);
+  border: 1px solid var(--c-line);
+  border-radius: var(--r-pill);
+  overflow: hidden;
+  transition: border-color 0.2s var(--ease), box-shadow 0.2s var(--ease);
+
+  &:visited { color: var(--c-muted); }
+
+  &:hover, &:focus-visible {
+    color: var(--c-muted);
+    border-color: rgba(74, 92, 240, 0.35);
+    box-shadow: var(--shadow-sm);
+  }
+
+  > span {
+    display: flex;
+    align-items: center;
+    height: 100%;
+    padding: 0 0.75em;
+    font-size: 0.758em; /* × 0.95 = 0.72em, same as research tags */
+  }
+
+  > span + span { border-left: 1px solid var(--c-line); }
+}
+
+.scholar-stats__label {
+  gap: 0.4em;
+  font-weight: 500;
+  background: var(--c-surface-2);
+
+  .fa-graduation-cap { color: #4285f4; }
+}
+
+.scholar-stats__item { gap: 0.35em; }
+
+.scholar-stats__num {
+  font-weight: 600;
+  color: var(--c-ink);
+  font-variant-numeric: tabular-nums;
+}
+
+
+/* ---------- Key project badge (Full-Duplex-Bench) ----------
+   One pill with a thin indigo→cyan gradient border: name | GitHub ★ stars */
+.page__content a.project-badge,
+a.project-badge {
+  display: inline-flex;
+  align-items: stretch;
+  margin: 0 0.1em;
+  font-size: 0.9em;
+  line-height: 1.7;
+  vertical-align: 0.02em;
+  white-space: nowrap;
+  border: 1px solid transparent;
+  border-radius: var(--r-pill);
+  background:
+    linear-gradient(var(--c-surface), var(--c-surface)) padding-box,
+    var(--g-accent) border-box;
+  overflow: hidden;
+  transition: box-shadow 0.25s var(--ease), transform 0.25s var(--ease);
+
+  &:hover, &:focus-visible {
+    box-shadow: 0 4px 14px -4px rgba(74, 92, 240, 0.35);
+    transform: translateY(-1px);
+  }
+}
+
+.project-badge__name {
+  padding: 0 0.7em;
+  font-weight: 600;
+  color: var(--c-ink);
+  background: linear-gradient(120deg, rgba(74, 92, 240, 0.07), rgba(34, 184, 207, 0.08));
+}
+
+.project-badge__meta {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3em;
+  padding: 0 0.65em;
+  font-size: 0.86em;
+  font-weight: 500;
+  color: var(--c-muted);
+  border-left: 1px solid rgba(74, 92, 240, 0.2);
+  font-variant-numeric: tabular-nums;
+
+  .fa-github { color: var(--c-ink); margin-right: 0.1em; }
+  span[aria-hidden] { color: #e3b341; }
+}
+
+/* ---------- Experience timeline (compact) ---------- */
+.timeline {
+  --rail-x: 6px;
+  position: relative;
+  margin: 1.1em 0 1.5em;
+  padding: 0;
+  list-style: none;
+
+  &::before {
+    content: "";
+    position: absolute;
+    top: 0.5em;
+    bottom: 0.5em;
+    left: var(--rail-x);
+    width: 2px;
+    border-radius: 2px;
+    background: linear-gradient(180deg, var(--c-accent) 0%, var(--c-accent-2) 30%, var(--c-line) 100%);
+  }
+
+  @include breakpoint($medium) { --rail-x: 7.15em; }
+}
+
+.timeline__item {
+  position: relative;
+  margin: 0 0 0.55em;
+  padding-left: 1.7em;
+
+  &:last-child { margin-bottom: 0; }
+
+  &::before {
+    content: "";
+    position: absolute;
+    left: calc(var(--rail-x) - 3px);
+    top: 1.05em;
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--c-surface);
+    border: 2px solid var(--c-accent);
+    box-sizing: border-box;
+  }
+
+  @include breakpoint($medium) {
+    display: grid;
+    grid-template-columns: 6.1em 1fr;
+    column-gap: 2.1em;
+    padding-left: 0;
+  }
+}
+
+.timeline__item--current {
+  &::before {
+    background: var(--c-accent);
+    box-shadow: 0 0 0 4px rgba(74, 92, 240, 0.15);
+    animation: timeline-pulse 2.4s var(--ease) infinite;
+  }
+
+  .timeline__when { color: var(--c-accent); }
+
+  .timeline__card {
+    border-color: rgba(74, 92, 240, 0.28);
+    background: linear-gradient(180deg, rgba(74, 92, 240, 0.045), rgba(255, 255, 255, 0) 80%), var(--c-surface);
+  }
+}
+
+@keyframes timeline-pulse {
+  0%, 100% { box-shadow: 0 0 0 4px rgba(74, 92, 240, 0.15); }
+  50% { box-shadow: 0 0 0 7px rgba(74, 92, 240, 0.04); }
+}
+
+.timeline__when {
+  white-space: nowrap;
+  margin-bottom: 0.2em;
+  font-family: var(--f-mono);
+  font-size: 0.68em;
+  font-weight: 500;
+  color: var(--c-muted);
+
+  @include breakpoint($medium) {
+    margin: 0;
+    padding-top: 1.2em;
+    text-align: right;
+    line-height: 1.35;
+  }
+}
+
+.timeline__card {
+  padding: 0.55em 0.9em 0.6em;
+  background: var(--c-surface);
+  border: 1px solid var(--c-line);
+  border-radius: var(--r-md);
+  transition: border-color 0.25s var(--ease), box-shadow 0.25s var(--ease), transform 0.25s var(--ease);
+
+  &:hover {
+    border-color: rgba(74, 92, 240, 0.25);
+    box-shadow: var(--shadow-md);
+    transform: translateX(2px);
+  }
+
+  p { margin: 0; }
+}
+
+.timeline__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.15em 0.55em;
+  min-height: 26px;
+}
+
+.timeline__logo {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 26px;
+  height: 26px;
+  overflow: hidden;
+  border-radius: 50%;
+  border: 1px solid var(--c-line);
+  background: #fff;
+
+  img {
+    width: 100%;
+    height: 100%;
+    max-width: none;
+    object-fit: contain;
+  }
+
+  &--mark img {
+    width: 62%;
+    height: 62%;
+  }
+}
+
+.page__content a.timeline__org,
+a.timeline__org {
+  font-weight: 600;
+  font-size: 1.02em;
+  color: var(--brand, var(--c-ink));
+  border-bottom-color: transparent;
+
+  &:visited { color: var(--brand, var(--c-ink)); }
+  &:hover { border-bottom-color: currentColor; }
+}
+
+.nowrap { white-space: nowrap; }
+
+.timeline__role {
+  font-size: 0.78em;
+  color: var(--c-muted);
+
+  &::before {
+    content: "—";
+    margin-right: 0.45em;
+    color: var(--c-faint);
+  }
+
+  /* on phones the role drops to its own line under the logo + name */
+  @include breakpoint(max-width $medium - 1px) {
+    flex-basis: 100%;
+    &::before { content: none; }
+  }
+}
+
+.page__content .timeline__detail,
+.timeline__detail {
+  margin-top: 0.25em !important;
+  font-size: 0.78em;
+  line-height: 1.5;
+  color: var(--c-muted);
+
+  a, a:visited { color: var(--c-muted); }
+}
+
+.timeline__year {
+  display: inline-block;
+  min-width: 2em;
+  font-family: var(--f-mono);
+  font-size: 0.92em;
+  color: var(--c-faint);
+}
+
+.contact-note {
+  color: var(--c-muted);
+  font-size: 0.92em;
+}
+
+/* ---------- News list ---------- */
+.news-list {
+  padding: 0.3em 1.1em;
+  max-height: 260px;
+  border: 1px solid var(--c-line);
+  border-radius: var(--r-md);
+  background: var(--c-surface-2);
+  scrollbar-width: thin;
+  scrollbar-color: var(--c-line) transparent;
+
+  li {
+    padding: 0.6em 0;
+    margin: 0;
+    font-size: 0.88em;
+    line-height: 1.55;
+
+    &::before { content: none; }
+
+    strong {
+      min-width: 4.8em;
+      margin-right: 0.6em;
+      font-family: var(--f-mono);
+      font-size: 0.86em;
+      font-weight: 500;
+      color: var(--c-accent);
+    }
+  }
+}
+
+/* ---------- Publication lists ---------- */
+.page__content h3 {
+  display: flex;
+  align-items: center;
+  gap: 0.5em;
+
+  &::before {
+    content: "";
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: #c3c8d3;
+  }
+}
+
+.pub-group-desc + ul {
+  list-style: none;
+  padding-left: 0;
+  margin-top: 0.8em;
+
+  > li {
+    position: relative;
+    margin: 0 0 0.6em;
+    padding: 0.55em 0 0.55em 1em;
+    font-size: 0.93em;
+    line-height: 1.6;
+    border-left: 2px solid var(--c-line);
+    transition: border-color 0.25s var(--ease), background-color 0.25s var(--ease);
+
+    &:hover {
+      border-left-color: #c3c8d3;
+      background: linear-gradient(90deg, var(--c-surface-2), transparent 70%);
+    }
+
+    > p { margin: 0; }
+
+    > strong:first-child,
+    > p > strong:first-child { color: var(--c-ink); }
+
+    sub { font-size: 0.72em; color: var(--c-muted); }
+  }
+
+  li em {
+    display: inline-block;
+    margin-top: 0.15em;
+    padding: 0.05em 0.6em;
+    font-size: 0.82em;
+    font-weight: 500;
+    color: var(--c-text);
+    border: 1px solid var(--c-line);
+    border-radius: var(--r-pill);
+    background: var(--c-surface-2);
+  }
+}
+
+/* Awards: two compact columns */
+.page__content h2#award + ul {
+  @include breakpoint($medium) {
+    columns: 2;
+    column-gap: 2.5em;
+  }
+
+  li {
+    break-inside: avoid;
+    margin-bottom: 0.35em;
+    font-size: 0.93em;
+  }
+}
+
+/* ---------- Publication buttons ---------- */
+.page__content a.btn--small,
+a.btn--small {
+  padding: 0.28em 0.8em;
+  margin: 0.3em 0.35em 0.2em 0;
+  font-family: var(--f-mono);
+  font-size: 0.68em;
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  color: var(--c-text);
+  background: var(--c-surface);
+  border: 1px solid var(--c-line);
+  border-radius: var(--r-pill);
+  transition: all 0.2s var(--ease);
+
+  &:visited { color: var(--c-text); }
+
+  &:hover {
+    color: var(--c-ink);
+    background: var(--c-surface-2);
+    border-color: #c3c8d3;
+  }
+}
+
+/* ---------- Footer ---------- */
+.page__footer {
+  background: transparent;
+  border-top: 1px solid var(--c-line);
+
+  footer { padding-top: 0.5em; }
+}
+
+.page__footer-copyright {
+  text-align: center;
+  font-size: 0.75em;
+  color: var(--c-faint);
+}
+
+/* ---------- Footer: site views ---------- */
+.site-views {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45em;
+  margin: 1.5em auto 0.75em;
+  font-size: 0.8em;
+  color: var(--c-muted);
+
+  &[hidden] { display: none; }
+
+  .fa-eye { color: var(--c-faint); }
+}
+
+.site-views__num {
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  color: var(--c-ink);
+}
+
+/* ---------- Reduced motion ---------- */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
