@@ -42,12 +42,12 @@ redirect_from:
 <div class="profile-bio" id="about">
     <p class="section-kicker">About Me</p>
     <p>
-      Guan-Ting is a Member of Technical Staff at <a class="org org--hark" href="https://hark.com/"><img class="org__logo org__logo--mark" src="/files/logo-hark.svg" alt="">Hark</a>, building advanced <strong>personal AI agents</strong> with <strong>real-time voice interaction</strong>. Previously, he was a Research Scientist at <a class="org org--seed" href="https://seed.bytedance.com/en/"><img class="org__logo" src="/files/logo-bytedance-seed-icon.png" alt="">ByteDance Seed</a> Speech team. He received his Ph.D. from the <a href="https://twitter.com/ntu_spml">Speech Processing and Machine Learning Lab</a> at <a class="org org--ntu" href="https://www.ntu.edu.tw/"><img class="org__logo" src="/files/cropped-ntu_logo.png" alt="">National Taiwan University (NTU)</a>, advised by Prof. <a href="https://speech.ee.ntu.edu.tw/~hylee/index.html">Hung-yi Lee</a>. His research focuses on Speech LLMs, Full-Duplex Interaction, Spoken Language Understanding/Generation, and Test-Time Adaptation for ASR.
+      Guan-Ting is a Member of Technical Staff at <a class="org org--hark" href="https://hark.com/"><img class="org__logo org__logo--mark" src="/files/logo-hark.svg" alt="">Hark</a>, building advanced <strong>personal AI agents</strong> with <strong>real-time voice interaction</strong>. Previously, he was a Research Scientist on the <a class="org org--seed" href="https://seed.bytedance.com/en/"><img class="org__logo" src="/files/logo-bytedance-seed-icon.png" alt="">ByteDance Seed</a> Speech team. He received his Ph.D. from the <a href="https://twitter.com/ntu_spml">Speech Processing and Machine Learning Lab</a> at <a class="org org--ntu" href="https://www.ntu.edu.tw/"><img class="org__logo" src="/files/cropped-ntu_logo.png" alt="">National Taiwan University (NTU)</a>, advised by Prof. <a href="https://speech.ee.ntu.edu.tw/~hylee/index.html">Hung-yi Lee</a>. His research focuses on Speech LLMs, Full-Duplex Interaction, Spoken Language Understanding/Generation, and Test-Time Adaptation for ASR.
     </p>
     <p>
-      His work is grounded in research experience at leading AI labs including <a class="org org--meta" href="https://ai.meta.com/"><img class="org__logo org__logo--mark" src="/files/logo-meta.svg" alt="">Meta Superintelligence Labs</a>, <a class="org org--google" href="https://deepmind.google/"><img class="org__logo" src="/files/cropped-deepmind.jpg" alt="">Google DeepMind</a>, and <a class="org org--amazon" href="https://www.amazon.science/"><img class="org__logo org__logo--mark" src="/files/logo-amazon.svg" alt="">Amazon AGI</a>. As the project lead of the <a class="project-badge" href="https://github.com/DanielLin94144/Full-Duplex-Bench" title="Full-Duplex-Bench on GitHub"><span class="project-badge__name">Full-Duplex-Bench series</span><span class="project-badge__meta"><i class="fab fa-github" aria-hidden="true"></i><span aria-hidden="true">★</span><span data-gh-stars>371</span></span></a>, he pioneers the evaluation of real-time, full-duplex voice AI. He has published <strong>15+ first/co-first author</strong> papers at top-tier conferences (ACL, EMNLP, ICASSP, Interspeech, ASRU, SLT) and received the <strong>Best Paper Award</strong> at IEEE SLT 2022. He serves as a reviewer for ICLR, NeurIPS, ACL, EMNLP, and is recognized as <a href="https://iclr.cc/Conferences/2025/Reviewers">ICLR 2025 Notable Reviewer</a>.
+      His work is grounded in research experience at leading AI labs, including <a class="org org--meta" href="https://ai.meta.com/"><img class="org__logo org__logo--mark" src="/files/logo-meta.svg" alt="">Meta Superintelligence Labs</a>, <a class="org org--google" href="https://deepmind.google/"><img class="org__logo" src="/files/cropped-deepmind.jpg" alt="">Google DeepMind</a>, and <a class="org org--amazon" href="https://www.amazon.science/"><img class="org__logo org__logo--mark" src="/files/logo-amazon.svg" alt="">Amazon AGI</a>. As the project lead of the <a class="project-badge" href="https://github.com/DanielLin94144/Full-Duplex-Bench" title="Full-Duplex-Bench on GitHub"><span class="project-badge__name">Full-Duplex-Bench series</span><span class="project-badge__meta"><i class="fab fa-github" aria-hidden="true"></i><span aria-hidden="true">★</span><span data-gh-stars>371</span></span></a>, he pioneers the evaluation of real-time, full-duplex voice AI. He has published <strong>15+ first/co-first author</strong> papers at top-tier conferences (ACL, EMNLP, ICASSP, Interspeech, ASRU, SLT) and received the <strong>Best Paper Award</strong> at IEEE SLT 2022. He serves as a reviewer for ICLR, NeurIPS, ACL, and EMNLP, and was recognized as an <a href="https://iclr.cc/Conferences/2025/Reviewers">ICLR 2025 Notable Reviewer</a>.
     </p>
-    <p>Open to discussing or collaborating on speech research — reach out at <span class="email">daniel094144[at]gmail[dot]com</span>. Beyond research, he enjoys singing 🎤, photography 📷, and watching MLB games ⚾️.</p>
+    <p>He is open to research discussions and collaborations — feel free to reach out at <span class="email">daniel094144[at]gmail[dot]com</span>. Beyond research, he enjoys singing 🎤, photography 📷, and watching MLB games ⚾️.</p>
 </div>
 
 ## Experience
@@ -59,7 +59,7 @@ redirect_from:
       <div class="timeline__head">
         <span class="timeline__logo timeline__logo--mark"><img src="/files/logo-hark.svg" alt=""></span>
         <a class="timeline__org org--hark" href="https://hark.com/">Hark</a>
-        <span class="timeline__role">Member of Technical Staff · San Jose, USA</span>
+        <span class="timeline__role">Member of Technical Staff · San Jose</span>
       </div>
       <p class="timeline__detail">Building personal agents with full-duplex, real-time voice interaction.</p>
     </div>
@@ -70,7 +70,7 @@ redirect_from:
       <div class="timeline__head">
         <span class="timeline__logo"><img src="/files/logo-bytedance-seed-icon.png" alt=""></span>
         <a class="timeline__org org--seed" href="https://seed.bytedance.com/en/">ByteDance Seed</a>
-        <span class="timeline__role">Research Scientist, Speech · San Jose, USA</span>
+        <span class="timeline__role">Research Scientist, Speech · San Jose</span>
       </div>
       <p class="timeline__detail">Full-Duplex, Multimodal Real-time Interaction and Evaluation.</p>
     </div>
@@ -126,20 +126,20 @@ redirect_from:
       <div class="timeline__head">
         <span class="timeline__logo"><img src="/files/cropped-ntu_logo.png" alt=""></span>
         <a class="timeline__org org--ntu" href="https://www.ntu.edu.tw/">National Taiwan University</a>
-        <span class="timeline__role">Ph.D., Speech Processing and Machine Learning Lab</span>
+        <span class="timeline__role">Ph.D., Speech Processing and Machine Learning Lab · Taipei</span>
       </div>
-      <p class="timeline__detail">Transferred to the Ph.D. program in 2023</p>
+      <p class="timeline__detail">Transferred to the Ph.D. program in 2023.</p>
     </div>
   </li>
 </ol>
 
-## Update
+## Recent News
 
 <ul class="news-list" id="news-list">
   <li><strong>2026/12</strong> Joined <a class="org org--hark" href="https://hark.com/">Hark</a> as a Member of Technical Staff, building personal agents with real-time voice interaction.</li>
   <li><strong>2026/04</strong> Full-Duplex-Bench-v2 accepted by ACL 2026!</li>
   <li><strong>2026/04</strong> Released Full-Duplex-Bench-v3! Check out the <a href="https://daniellin94144.github.io/FDB-v3-demo/">demo</a>.</li>
-  <li><strong>2026/01</strong> Started writing blog posts! Shared learnings on my Ph.D. journey in the <a href="https://daniellin94144.github.io/posts/2026/01/life-researcher-logics/#lang=en">post</a>.</li>
+  <li><strong>2026/01</strong> Started blogging! Sharing lessons from my Ph.D. journey in this <a href="https://daniellin94144.github.io/posts/2026/01/life-researcher-logics/#lang=en">post</a>.</li>
   <li><strong>2026/01</strong> Full-Duplex-Bench v1.5 accepted by ICASSP 2026 🇪🇸!</li>
   <li><strong>2025/12</strong> Successfully defended my Ph.D. dissertation! 🎓</li>
   <li><strong>2025/08</strong> Three papers accepted by ASRU 2025. See you in Hawaii 🏝</li>
@@ -147,11 +147,11 @@ redirect_from:
   <li><strong>2025/03</strong> Released Full-Duplex-Bench — the first benchmark for full-duplex spoken dialogue models.</li>
   <li><strong>2024/09</strong> Continual TTA & Emphasized-Talk accepted by EMNLP 2024 (main & findings).</li>
   <li><strong>2024/05</strong> Spoken-LLM and StyleTalk accepted by ACL 2024.</li>
-  <li><strong>2024/01</strong> Received IEEE SPS Travel Grant for ICASSP 2024!</li>
+  <li><strong>2024/01</strong> Received the IEEE SPS Travel Grant for ICASSP 2024!</li>
   <li><strong>2023/12</strong> Three papers accepted by ICASSP 2024. See you in Seoul!</li>
   <li><strong>2023/02</strong> Internship work with Amazon Alexa accepted by ICASSP 2023.</li>
   <li><strong>2023/01</strong> Paper with Prof. Nigel Ward won <strong>Best Paper Award</strong> at IEEE SLT 2022!</li>
-  <li><strong>2022/07</strong> Received ISCA Travel Grant for Interspeech 2022.</li>
+  <li><strong>2022/07</strong> Received the ISCA Travel Grant for Interspeech 2022.</li>
   <li><strong>2022/06</strong> Two first-author papers accepted at Interspeech 2022.</li>
 </ul>
 
@@ -164,7 +164,7 @@ redirect_from:
 
 * **Full-Duplex-Bench-v3: Benchmarking Tool Use for Full-Duplex Voice Agents Under Real-World Disfluency**\\
   <u>Guan-Ting Lin</u>, Chen Chen, Zhehuai Chen, Hung-yi Lee\\
-  *Arxiv 2026*\\
+  *arXiv 2026*\\
   <a href="http://arxiv.org/abs/2604.04847" class="btn btn--small">PAPER</a> <a href="https://daniellin94144.github.io/FDB-v3-demo/" class="btn btn--small">DEMO</a>
 
 * **Full-Duplex-Bench-v2: A Multi-Turn Evaluation Framework for Duplex Dialogue Systems with an Automated Examiner**\\
@@ -182,7 +182,7 @@ redirect_from:
   *ASRU 2025*\\
   <a href="http://arxiv.org/abs/2503.04721" class="btn btn--small">PAPER</a> <a href="https://github.com/DanielLin94144/Full-Duplex-Bench" class="btn btn--small">CODE</a>
 
-### Multi-modal Large Language Model
+### Multi-modal Large Language Models
 <p class="pub-group-desc">Speech understanding and generation toward human-like spoken dialogue</p>
 
 * **Align-SLM: Textless Spoken Language Models with Reinforcement Learning from AI Feedback**\\
@@ -206,7 +206,7 @@ redirect_from:
   <a href="https://arxiv.org/abs/2312.15316" class="btn btn--small">PAPER</a>
 
 * **On the Utility of Self-supervised Models for Prosody-related Task**\\
-  <u>Guan-Ting Lin</u><sup class="eq">&#42;</sup>,  Chi-Luen Feng<sup class="eq">&#42;</sup>, Wei-Ping Huang, Yuan Tseng, Tzu-Han Lin, Chen-An Li, Hung-yi Lee, Nigel G. Ward\\
+  <u>Guan-Ting Lin</u><sup class="eq">&#42;</sup>, Chi-Luen Feng<sup class="eq">&#42;</sup>, Wei-Ping Huang, Yuan Tseng, Tzu-Han Lin, Chen-An Li, Hung-yi Lee, Nigel G. Ward\\
   *SLT 2022 (**Best Paper Award**)*\\
   <a href="https://arxiv.org/abs/2210.07185" class="btn btn--small">PAPER</a> <a href="https://github.com/JSALT-2022-SSL/superb-prosody" class="btn btn--small">CODE</a>
 
@@ -229,7 +229,7 @@ redirect_from:
   <a href="https://arxiv.org/abs/2406.11064" class="btn btn--small">PAPER</a> <a href="https://github.com/hhhaaahhhaa/Dynamic-SUTA" class="btn btn--small">CODE</a>
 
 * **Listen, Adapt, Better WER: Source-free Single-utterance Test-time Adaptation for Automatic Speech Recognition**\\
-  <u>Guan-Ting Lin</u>, Shang-Wen Li, Hung-Yi Lee\\
+  <u>Guan-Ting Lin</u>, Shang-Wen Li, Hung-yi Lee\\
   *Interspeech 2022*\\
   <a href="https://arxiv.org/abs/2203.14222" class="btn btn--small">PAPER</a> <a href="https://github.com/DanielLin94144/Test-time-adaptation-ASR-SUTA" class="btn btn--small">CODE</a>
 
@@ -237,19 +237,16 @@ redirect_from:
 * Inventor on a pending U.S. patent application in speech and language processing, filed by Google DeepMind (details confidential until publication)
 
 
-## Award
+## Awards
 * IEEE Signal Processing Society Travel Grant @ ICASSP 2024
-* Best paper award @ IEEE SLT 2022
+* Best Paper Award @ IEEE SLT 2022
 * NTU Elite Doctoral Scholarship
 * GICE Elite Doctoral Scholarship with NVIDIA
-* ISCA travel grant @ Interspeech 2022
-* Appier top-tier conference scholarship
-* Dean's list * 3 @ NTHU
-* Phi Tau Phi Award @ NTHU
-* The Zhu Shun Yi He Qin Scholarship @ NTHU
+* ISCA Travel Grant @ Interspeech 2022
+* Appier Top-tier Conference Scholarship
 
 ## Academic Services
-* **Official Reviewer**: ICLR'24'25, NeurIPS'24'25, ACL'24'25, EMNLP'24, NAACL'23'24, ICASSP'23'24, ISCSLP'22'23'24, COLING'25, IEEE Transactions on Affective Computing
+* **Official Reviewer**: ICLR'24'25, NeurIPS'24'25, ACL'24'25, EMNLP'24, NAACL'23'24, ICASSP'23'24, ISCSLP'22'23'24, COLING'25, IEEE TASLP, IEEE Transactions on Affective Computing
 
 <script>
   /* Google Scholar stats: refreshed daily by .github/workflows/scholar-stats.yml.

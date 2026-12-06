@@ -191,14 +191,10 @@ a.org--google,
 }
 
 .pub-note__eq {
-  display: inline-block;
   margin-left: 0.6em;
-  padding: 0.05em 0.6em;
-  font-size: 0.92em;
+  padding-left: 0.75em;
   color: var(--c-muted);
-  background: var(--c-surface-2);
-  border: 1px solid var(--c-line);
-  border-radius: var(--r-pill);
+  border-left: 1px solid var(--c-line);
 }
 
 .pub-group-desc {
@@ -810,27 +806,67 @@ a.timeline__org {
 
     > p { margin: 0; }
 
+    /* paper titles: deep navy, a darker step of the site's blue so it reads as the anchor of each entry */
     > strong:first-child,
-    > p > strong:first-child { color: var(--c-ink); }
+    > p > strong:first-child {
+      color: #1f4f8f;
+      font-weight: 600;
+    }
 
     sub { font-size: 0.72em; color: var(--c-muted); }
   }
 
+  /* venue + links share one quiet meta line: "ACL 2026 · PAPER · CODE" */
   li em {
-    display: inline-block;
-    margin-top: 0.15em;
-    padding: 0.05em 0.6em;
-    font-size: 0.82em;
-    font-weight: 500;
+    font-style: normal;
+    font-size: 0.9em;
+    font-weight: 600;
+    letter-spacing: 0.01em;
     color: var(--c-text);
-    border: 1px solid var(--c-line);
-    border-radius: var(--r-pill);
-    background: var(--c-surface-2);
+
+    strong { font-weight: 600; color: var(--c-ink); }
+  }
+
+  li em + br { display: none; }
+
+  a.btn--small {
+    display: inline;
+    padding: 0;
+    margin: 0;
+    font-family: var(--f-mono);
+    font-size: 0.72em;
+    font-weight: 500;
+    letter-spacing: 0.06em;
+    color: var(--c-muted);
+    background: none;
+    border: 0;
+    border-radius: 0;
+    box-shadow: none;
+    text-decoration: none;
+    border-bottom: 1px solid transparent;
+    transition: color 0.2s var(--ease), border-color 0.2s var(--ease);
+
+    &::before {
+      content: "·";
+      display: inline-block;
+      margin: 0 0.55em 0 0.15em;
+      color: var(--c-faint);
+      font-family: var(--f-sans, inherit);
+      border: 0;
+    }
+
+    &:visited { color: var(--c-muted); }
+
+    &:hover {
+      color: var(--c-ink);
+      background: none;
+      border-bottom-color: var(--c-ink);
+    }
   }
 }
 
 /* Awards: two compact columns */
-.page__content h2#award + ul {
+.page__content h2#awards + ul {
   @include breakpoint($medium) {
     columns: 2;
     column-gap: 2.5em;
