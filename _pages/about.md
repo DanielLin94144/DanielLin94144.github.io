@@ -25,7 +25,7 @@ redirect_from:
     <div class="profile-header__links">
       <a class="scholar-stats" href="https://scholar.google.com/citations?user=gojQWGIAAAAJ&hl=en" title="Google Scholar profile">
         <span class="scholar-stats__label"><i class="fas fa-graduation-cap" aria-hidden="true"></i> Google Scholar</span>
-        <span class="scholar-stats__item"><span class="scholar-stats__num" data-gs="citations">2,642</span><span class="scholar-stats__unit">Citations</span></span>
+        <span class="scholar-stats__item"><span class="scholar-stats__num" data-gs="citations">2,652</span><span class="scholar-stats__unit">Citations</span></span>
         <span class="scholar-stats__item"><span class="scholar-stats__num" data-gs="h_index">16</span><span class="scholar-stats__unit">h-index</span></span>
       </a>
       <a class="cv-link" href="/files/Guan_Ting_Lin_CV.pdf" title="Curriculum Vitae (PDF)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5.5 2H13l7 7v11.5a1.5 1.5 0 0 1-1.5 1.5h-13A1.5 1.5 0 0 1 4 20.5v-17A1.5 1.5 0 0 1 5.5 2Zm7 1.6V8.5a1 1 0 0 0 1 1h4.9L12.5 3.6ZM8 13.25h8v1.5H8v-1.5Zm0 3.5h5.5v1.5H8v-1.5Z" fill-rule="evenodd"/></svg><span>CV</span></a>
