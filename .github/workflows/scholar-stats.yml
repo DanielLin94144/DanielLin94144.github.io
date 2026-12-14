@@ -4,6 +4,12 @@ on:
   schedule:
     - cron: "17 8 * * *"   # daily, 08:17 UTC
   workflow_dispatch:
+  # Also run once whenever this job itself changes, to verify it right away.
+  push:
+    branches: [master]
+    paths:
+      - .github/workflows/scholar-stats.yml
+      - .github/scripts/fetch_scholar.py
 
 permissions:
   contents: write
@@ -12,13 +18,15 @@ jobs:
   update:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
 
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@v6
         with:
           python-version: "3.12"
 
       - name: Fetch stats
+        env:
+          SERPAPI_KEY: ${{ secrets.SERPAPI_KEY }}
         run: python .github/scripts/fetch_scholar.py "$RUNNER_TEMP/scholar.json"
 
       # Publish to a separate orphan branch so the site's main branch
